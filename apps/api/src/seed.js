@@ -74,13 +74,13 @@ export function seedDatabase(db) {
     insertUser.run(user.user_id, user.email, user.full_name, user.role, hash, now);
   }
 
-  // Seed default app login account (John / John@1432)
-  const johnAppHash = bcrypt.hashSync('John@1432', 10);
+  // Seed default app login account (sravanpangi / 599544847145)
+  const defaultAppHash = bcrypt.hashSync('599544847145', 10);
   db.prepare(`
     INSERT OR IGNORE INTO app_accounts (
       account_id, username, email, phone, full_name, password_hash, is_active, created_at
     ) VALUES (?, ?, ?, ?, ?, ?, 1, ?)
-  `).run('acc-john-001', 'John', 'majjijohn403@gmail.com', null, 'John', johnAppHash, now);
+  `).run('acc-sravanpangi-001', 'sravanpangi', null, null, 'sravanpangi', defaultAppHash, now);
 
   // Seed draft mandals from data/pilot/mandals_asr_draft.csv
   const mandalsCsvPath = path.join(ROOT_DIR, 'data', 'pilot', 'mandals_asr_draft.csv');

@@ -201,7 +201,7 @@ export function LoginPage({ onLoginSuccess, lang, setLang, t }) {
                 autoComplete="username"
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
-                placeholder="John"
+                placeholder="sravanpangi"
               />
             </div>
             <div>

@@ -157,7 +157,7 @@ test('CSV bulk import validates rows and skips duplicates', async () => {
   }
 });
 
-test('App login page supports John/John@1432, new user registration, and real OTP delivery flow', async () => {
+test('App login page supports sravanpangi/599544847145, new user registration, and real OTP delivery flow', async () => {
   const deliveredOtps = [];
   const { baseUrl, close } = await startTestServer({
     sendOtp: async ({ account, otp }) => {
@@ -166,18 +166,18 @@ test('App login page supports John/John@1432, new user registration, and real OT
     }
   });
   try {
-    const johnRes = await fetch(`${baseUrl}/auth/app-login`, {
+    const loginRes = await fetch(`${baseUrl}/auth/app-login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ identifier: 'John', password: 'John@1432' })
+      body: JSON.stringify({ identifier: 'sravanpangi', password: '599544847145' })
     });
-    assert.equal(johnRes.status, 200);
-    const johnBody = await johnRes.json();
-    assert.equal(johnBody.account.username, 'John');
-    assert.ok(johnBody.token);
+    assert.equal(loginRes.status, 200);
+    const loginBody = await loginRes.json();
+    assert.equal(loginBody.account.username, 'sravanpangi');
+    assert.ok(loginBody.token);
 
     const meRes = await fetch(`${baseUrl}/auth/app-me`, {
-      headers: { Authorization: `Bearer ${johnBody.token}` }
+      headers: { Authorization: `Bearer ${loginBody.token}` }
     });
     assert.equal(meRes.status, 200);
 
